@@ -1,0 +1,6 @@
+{
+  "name": "Chola Samrajya — Battleship",
+  "description": "A turn-based hidden-fleet naval strategy game inspired by the maritime power of the Chola Samrajya.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
