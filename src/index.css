@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Cinzel', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #070B12;
+    color: #F5EFE6;
+    overscroll-behavior-y: contain;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes oceanDrift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-18px, 6px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes splashRing {
+  0% {
+    transform: scale(0.25);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+@keyframes hitBurst {
+  0% {
+    transform: scale(0.4);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.25);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+@keyframes emberPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+.animate-ocean-drift {
+  animation: oceanDrift 14s ease-in-out infinite;
+}
+
+.animate-splash-ring {
+  animation: splashRing 480ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-hit-burst {
+  animation: hitBurst 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-ember-pulse {
+  animation: emberPulse 2.2s ease-in-out infinite;
+}
+
+.font-tamil {
+  font-family: 'Noto Sans Tamil', var(--font-sans);
+}
+
+@keyframes stoneFlight {
+  0% {
+    transform: translate3d(var(--stone-start-x), var(--stone-start-y), 0) scale(1.25);
+    opacity: 0.75;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--stone-end-x), var(--stone-end-y), 0) scale(0.95);
+    opacity: 1;
+  }
+}
+
+.animate-stone-flight {
+  animation: stoneFlight 360ms cubic-bezier(0.18, 0.85, 0.3, 1) forwards;
+}
+
+@keyframes conchRise {
+  0% {
+    transform: translate3d(0, 14px, 0) scale(0.95);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-conch-rise {
+  animation: conchRise 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ocean-drift,
+  .animate-splash-ring,
+  .animate-hit-burst,
+  .animate-ember-pulse,
+  .animate-stone-flight,
+  .animate-conch-rise {
+    animation: none !important;
+  }
+}
